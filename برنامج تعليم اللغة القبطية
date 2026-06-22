@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تعليم اللغة القبطية للأطفال</title>
+
+<style>
+
+
+@font-face {
+    font-family: 'CSAvaVeni';
+    src: url('./CSAvaVeni-Regular-3.ttf') format('truetype');
+}
+
+body {
+    font-family: 'CSAvaVeni', sans-serif;
+    background: #f4fbff;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+
+}
+
+/* العنوان */
+h1{
+text-align:center;
+}
+
+/* شريط الطفل */
+.student{
+background:white;
+border-radius:25px;
+padding:15px;
+display:flex;
+justify-content:space-around;
+box-shadow:0 5px 15px rgb(0, 0, 0);
+margin:20px 0;
+font-size:18px;
+
+}
+
+/* الحروف */
+#letters{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+gap:20px;
+}
+
+/* كروت */
+.card{
+padding:25px;
+border-radius:30px;
+text-align:center;
+cursor:pointer;
+box-shadow:0 8px 20px #0002;
+transition:.3s;
+}
+
+.card:hover{
+transform:scale(1.08) translateY(-8px);
+}
+
+.coptic{
+font-size:70px;
+font-weight:bold;
+}
+
+.name{
+font-size:24px;
+margin-top:10px;
+}
+
+/* ألوان */
+.c1{background:#d9f3ff;}
+.c2{background:#ddffd8;}
+.c3{background:#efdfff;}
+.c4{background:#fff0c4;}
+
+/* نافذة */
+.modal{
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:#0008;
+align-items:center;
+justify-content:center;
+}
+
+.box{
+background:white;
+width:350px;
+padding:30px;
+border-radius:30px;
+text-align:center;
+}
+
+.big{
+font-size:100px;
+}
+
+button{
+background:#8ed1fc;
+border:0;
+border-radius:20px;
+padding:12px 20px;
+font-size:18px;
+cursor:pointer;
+margin:5px;
+}
+
+.close{
+background:#ff9999;
+}
+
+footer{
+text-align:center;
+margin-top:30px;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>
+Ⲧⲙⲉⲧⲣⲉⲙⲛ̀ⲭⲏⲙⲓ  
+<br>
+تعليم اللغة القبطية للأطفال
+</h1>
+
+<div class="student">
+<div>👦 المتعلم القبطي الصغير</div>
+<div>⭐ النقاط: <span id="points">0</span></div>
+<div>🏆 المستوى الأول</div>
+</div>
+
+<div id="letters"></div>
+
+<!-- نافذة -->
+<div class="modal" id="modal">
+<div class="box">
+
+<div class="big" id="big">Ⲁ</div>
+<h2 id="title">ألفا</h2>
+
+<p id="sound">النطق: A</p>
+<p id="word">كلمة: ⲁⲡⲁ</p>
+
+<button onclick="speak()">🔊  اسمع النطق</button>
+<br><br>
+
+<button onclick="learn()">⭐ تعلمت</button>
+<br><br>
+
+<button class="close" onclick="closeModal()">إغلاق</button>
+
+</div>
+</div>
+
+<script>
+
+let points = 0;
+let current = null;
+
+const letters = [
+{symbol:"Ⲁ",name:"ألفا",pron:"A",word:"Ⲁⲅⲡ-ساعة  ",color:"c1"},
+{symbol:"Ⲃ",name:"فيتا",pron:"B / V",word:"ⲃⲉⲛⲓ-نخلة ",color:"c2"},
+{symbol:"Ⲅ",name:"غاما",pron:"G",word:"ⲅⲟⲗⲅⲟ̀ⲑⲁ-جلجثة ",color:"c3"},
+{symbol:"Ⲇ",name:"دلتا",pron:"D",word:"Ⲇⲁⲩⲓⲇ-داود",color:"c4"},
+{symbol:"Ⲉ",name:"إبسيلون",pron:"E",word:"Ⲉⲣⲏⲛⲏ-ايريني",color:"c1"}
+
+];
+
+let area = document.getElementById("letters");
+
+letters.forEach(l=>{
+let card = document.createElement("div");
+card.className = "card "+l.color;
+
+card.innerHTML = `
+<div class="coptic">${l.symbol}</div>
+<div class="name">${l.name}</div>
+⭐ اضغط للتعلم
+`;
+
+card.onclick = ()=>openLetter(l);
+
+area.appendChild(card);
+});
+
+function openLetter(l){
+current = l;
+document.getElementById("big").innerHTML = l.symbol;
+document.getElementById("title").innerHTML = l.name;
+document.getElementById("sound").innerHTML = "النطق: "+l.pron;
+document.getElementById("word").innerHTML = "كلمة: "+l.word;
+document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal(){
+document.getElementById("modal").style.display = "none";
+}
+
+function speak(){
+if(!current) return;
+
+let speech = new SpeechSynthesisUtterance(current.pron);
+speech.lang = "ar-SA";
+speech.rate = 0.7;
+
+speechSynthesis.cancel();
+speechSynthesis.speak(speech);
+}
+
+function learn(){
+points += 10;
+document.getElementById("points").innerHTML = points;
+alert("🎉 أحسنت! +10 نقاط ⭐");
+}
+
+</script>
+
+<footer>
+جميع الحقوق محفوظة © 2026  
+<br>
+  (شنودة مجدي)
+
+  Ϣ̣ⲉⲛⲟⲱⲇⲁ Ⲙ̣ⲁⲅⲇⲏ        
+</footer>
+
+</body>
+</html>
