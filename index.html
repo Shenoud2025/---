@@ -1,237 +1,827 @@
 <!DOCTYPE html>
-<html lang="ar" dir="ltr">
+<html lang="ar" dir="rtl">
 
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تعليم اللغة القبطية للأطفال</title>
+
+<title>Coptic Kids</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
 
 <style>
 
-
-@font-face {
-    font-family: 'CSAvaVeni';
-    src: url('./CSAvaVeni-Regular-3.ttf') format('truetype');
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
 }
 
-body {
-    font-family: 'CSAvaVeni', sans-serif;
-    background: #f4fbff;
-    margin: 0;
-    padding: 20px;
-    color: #333;
+@font-face{
+font-family:CSAvaVeni;
+src:url("fonts/CSAvaVeni-Regular-3.ttf");
+}
+
+body{
+
+font-family:Arial,sans-serif;
+overflow:hidden;
+
+background:linear-gradient(
+180deg,
+#72d6ff 0%,
+#bcefff 40%,
+#dff8ff 100%
+);
+
+height:100vh;
 
 }
 
-/* العنوان */
-h1{
-text-align:center;
-}
+/* =======================
+السحب
+======================= */
 
-/* شريط الطفل */
-.student{
+.cloud{
+
+position:absolute;
+
 background:white;
-border-radius:25px;
-padding:15px;
+
+border-radius:100px;
+
+opacity:.9;
+
+}
+
+.cloud::before{
+
+content:"";
+
+position:absolute;
+
+background:white;
+
+width:70px;
+
+height:70px;
+
+border-radius:50%;
+
+left:10px;
+
+top:-30px;
+
+}
+
+.cloud::after{
+
+content:"";
+
+position:absolute;
+
+background:white;
+
+width:90px;
+
+height:90px;
+
+border-radius:50%;
+
+right:20px;
+
+top:-40px;
+
+}
+
+.c1{
+
+width:180px;
+height:60px;
+
+top:60px;
+
+left:-200px;
+
+animation:cloudMove 35s linear infinite;
+
+}
+
+.c2{
+
+width:230px;
+height:70px;
+
+top:170px;
+
+left:-300px;
+
+animation:cloudMove 45s linear infinite;
+
+animation-delay:8s;
+
+}
+
+.c3{
+
+width:150px;
+height:55px;
+
+top:270px;
+
+left:-250px;
+
+animation:cloudMove 30s linear infinite;
+
+animation-delay:15s;
+
+}
+
+@keyframes cloudMove{
+
+0%{
+
+transform:translateX(0);
+
+}
+
+100%{
+
+transform:translateX(1700px);
+
+}
+
+}
+
+/* =======================
+الشمس
+======================= */
+
+.sun{
+
+position:absolute;
+
+width:120px;
+
+height:120px;
+
+background:#FFD84D;
+
+border-radius:50%;
+
+right:80px;
+
+top:40px;
+
+box-shadow:0 0 70px #FFD84D;
+
+animation:sun 4s ease-in-out infinite;
+
+}
+
+@keyframes sun{
+
+0%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+/* =======================
+العشب
+======================= */
+
+.grass{
+
+position:absolute;
+
+bottom:0;
+
+width:100%;
+
+height:170px;
+
+background:#59d85d;
+
+border-top-left-radius:100px;
+
+border-top-right-radius:100px;
+
+}
+
+/* =======================
+الحاوية
+======================= */
+
+.container{
+
+position:absolute;
+
+width:100%;
+
+height:100%;
+
 display:flex;
-justify-content:space-around;
-box-shadow:0 5px 15px #0002;
-margin:20px 0;
-font-size:18px;
 
-}
-
-/* الحروف */
-#letters{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
-gap:20px;
-}
-
-/* كروت */
-.card{
-padding:25px;
-border-radius:30px;
-text-align:center;
-cursor:pointer;
-box-shadow:0 8px 20px #0002;
-transition:.3s;
-}
-
-.card:hover{
-transform:scale(1.08) translateY(-8px);
-}
-
-.coptic{
-font-size:70px;
-font-weight:bold;
-}
-
-.name{
-font-size:24px;
-margin-top:10px;
-}
-
-/* ألوان */
-.c1{background:#d9f3ff;}
-.c2{background:#ddffd8;}
-.c3{background:#efdfff;}
-.c4{background:#fff0c4;}
-
-/* نافذة */
-.modal{
-display:none;
-position:fixed;
-top:0;left:0;
-width:100%;height:100%;
-background:#0008;
-align-items:center;
 justify-content:center;
+
+align-items:center;
+
 }
 
-.box{
+.card{
+
+width:700px;
+
 background:white;
-width:350px;
-padding:30px;
-border-radius:30px;
+
+border-radius:35px;
+
+padding:40px;
+
+box-shadow:0 20px 40px rgba(0,0,0,.2);
+
 text-align:center;
+
+animation:show .8s;
+
 }
 
-.big{
-font-size:100px;
+@keyframes show{
+
+from{
+
+opacity:0;
+
+transform:translateY(50px);
+
 }
 
-button{
-background:#8ed1fc;
-border:0;
-border-radius:20px;
-padding:12px 20px;
-font-size:18px;
-cursor:pointer;
-margin:5px;
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
 }
 
-.close{
-background:#ff9999;
 }
 
-footer{
-text-align:center;
-margin-top:30px;
+.logo{
+
+font-size:65px;
+
+font-family:CSAvaVeni;
+
+color:#1d7fe2;
+
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+font-size:28px;
+
+margin-bottom:30px;
+
+color:#444;
+
+}
+.title{
+
+font-size:55px;
+
 font-weight:bold;
+
+color:#1d7fe2;
+
+margin-bottom:10px;
+
+}
+
+.desc{
+
+font-size:22px;
+
+color:#666;
+
+margin-bottom:35px;
+
+line-height:1.8;
+
+}
+
+.nameBox{
+
+margin-bottom:30px;
+
+}
+
+.nameBox input{
+
+width:90%;
+
+padding:18px;
+
+font-size:22px;
+
+border:3px solid #87CEFA;
+
+border-radius:18px;
+
+outline:none;
+
+transition:.3s;
+
+text-align:center;
+
+}
+
+.nameBox input:focus{
+
+border-color:#ff9800;
+
+transform:scale(1.03);
+
+}
+
+.avatarTitle{
+
+font-size:24px;
+
+margin-bottom:15px;
+
+color:#555;
+
+}
+
+.avatars{
+
+display:flex;
+
+justify-content:center;
+
+gap:20px;
+
+margin-bottom:35px;
+
+flex-wrap:wrap;
+
+}
+
+.avatar{
+
+width:90px;
+
+height:90px;
+
+border-radius:50%;
+
+background:#f4f4f4;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:45px;
+
+cursor:pointer;
+
+transition:.3s;
+
+border:4px solid transparent;
+
+}
+
+.avatar:hover{
+
+transform:scale(1.15);
+
+}
+
+.avatar.active{
+
+border-color:#4CAF50;
+
+background:#E8F5E9;
+
+}
+
+.menu{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:18px;
+
+margin-top:20px;
+
+}
+
+.menu button{
+
+padding:20px;
+
+font-size:24px;
+
+border:none;
+
+border-radius:20px;
+
+cursor:pointer;
+
+transition:.3s;
+
+color:white;
+
+font-weight:bold;
+
+}
+
+.menu button:hover{
+
+transform:translateY(-8px) scale(1.05);
+
+}
+
+.learn{
+
+background:#4CAF50;
+
+}
+
+.games{
+
+background:#FF9800;
+
+}
+
+.quiz{
+
+background:#9C27B0;
+
+}
+
+.settings{
+
+background:#03A9F4;
+
+}
+
+.footer{
+
+margin-top:30px;
+
+font-size:18px;
+
+color:#888;
+
+}
+
+@media(max-width:900px){
+
+.card{
+
+width:95%;
+
+padding:25px;
+
+}
+
+.logo{
+
+font-size:40px;
+
+}
+
+.title{
+
+font-size:34px;
+
+}
+
+.subtitle{
+
+font-size:20px;
+
+}
+
+.menu{
+
+grid-template-columns:1fr;
+
+}
+
 }
 
 </style>
+<div class="sun"></div>
 
-</head>
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
 
-<body>
+<div class="grass"></div>
 
-<h1>
-Ⲧⲙⲉⲧⲣⲉⲙⲛ̀ⲭⲏⲙⲓ  
-<br>
-تعليم اللغة القبطية للأطفال
-</h1>
+<div class="container">
 
-<div class="student">
-<div>👦 المتعلم القبطي الصغير</div>
-<div>⭐ النقاط: <span id="points">0</span></div>
-<div>🏆 المستوى الأول</div>
+<div class="card">
+
+<div class="logo">Ⲧⲙⲉⲧⲣⲉⲙⲛ̀ⲭⲏⲙⲓ</div>
+
+<div class="title">Coptic Kids</div>
+
+<div class="subtitle">
+تعلم اللغة القبطية بطريقة ممتعة
 </div>
 
-<div id="letters"></div>
-
-<!-- نافذة -->
-<div class="modal" id="modal">
-<div class="box">
-
-<div class="big" id="big">Ⲁ</div>
-<h2 id="title">ألفا</h2>
-
-<p id="sound">النطق: A</p>
-<p id="word">كلمة: ⲁⲡⲁ</p>
-
-<button onclick="speak()">🔊  اسمع النطق</button>
-<br><br>
-
-<button onclick="learn()">⭐ تعلمت</button>
-<br><br>
-
-<button class="close" onclick="closeModal()">إغلاق</button>
-
-</div>
+<div class="desc">
+مرحبًا بك 👋<br>
+اكتب اسمك واختر شخصيتك ثم ابدأ المغامرة.
 </div>
 
+<div class="nameBox">
+
+<input
+type="text"
+id="playerName"
+placeholder="اكتب اسمك هنا">
+
+</div>
+
+<div class="avatarTitle">
+اختر شخصيتك
+</div>
+
+<div class="avatars">
+
+<div class="avatar active">👦</div>
+
+<div class="avatar">👧</div>
+
+<div class="avatar">🧒</div>
+
+<div class="avatar">😊</div>
+
+</div>
+
+<div class="menu">
+
+<button class="learn">
+🔤 تعلم الحروف
+</button>
+
+<button class="games">
+🎮 الألعاب
+</button>
+
+<button class="quiz">
+📝 الاختبارات
+</button>
+
+<button class="settings">
+⚙️ الإعدادات
+</button>
+
+</div>
 <script>
 
-let points = 0;
-let current = null;
+// ===============================
+// اختيار الشخصية
+// ===============================
 
-const letters = [
-{symbol:"Ⲁ",name:"ألفا",pron:"A",word:"Ⲁⲅⲡ-ساعة  ",color:"c1"},
-{symbol:"Ⲃ",name:"فيتا",pron:"B / V",word:"ⲃⲉⲛⲓ-نخلة ",color:"c2"},
-{symbol:"Ⲅ",name:"غاما",pron:"G",word:"ⲅⲟⲗⲅⲟ̀ⲑⲁ-جلجثة ",color:"c3"},
-{symbol:"Ⲇ",name:"دلتا",pron:"D",word:"Ⲇⲁⲩⲓⲇ-داود",color:"c4"},
-{symbol:"Ⲉ",name:"إبسيلون",pron:"E",word:"Ⲉⲣⲏⲛⲏ-ايريني",color:"c1"}
+const avatars = document.querySelectorAll(".avatar");
 
-];
+let selectedAvatar = "👦";
 
-let area = document.getElementById("letters");
+avatars.forEach(avatar=>{
 
-letters.forEach(l=>{
-let card = document.createElement("div");
-card.className = "card "+l.color;
+avatar.onclick=function(){
 
-card.innerHTML = `
-<div class="coptic">${l.symbol}</div>
-<div class="name">${l.name}</div>
-⭐ اضغط للتعلم
-`;
+avatars.forEach(a=>a.classList.remove("active"));
 
-card.onclick = ()=>openLetter(l);
+this.classList.add("active");
 
-area.appendChild(card);
+selectedAvatar=this.innerHTML;
+
+}
+
 });
 
-function openLetter(l){
-current = l;
-document.getElementById("big").innerHTML = l.symbol;
-document.getElementById("title").innerHTML = l.name;
-document.getElementById("sound").innerHTML = "النطق: "+l.pron;
-document.getElementById("word").innerHTML = "كلمة: "+l.word;
-document.getElementById("modal").style.display = "flex";
+// ===============================
+// المؤثر الصوتي
+// ===============================
+
+const clickSound=new Audio("audio/effects/click.mp3");
+
+function playClick(){
+
+clickSound.currentTime=0;
+
+clickSound.play().catch(()=>{});
+
 }
 
-function closeModal(){
-document.getElementById("modal").style.display = "none";
+// ===============================
+// جميع الأزرار
+// ===============================
+
+document.querySelectorAll("button").forEach(btn=>{
+
+btn.onclick=function(){
+
+playClick();
+
 }
 
-function speak(){
-if(!current) return;
+});
 
-let speech = new SpeechSynthesisUtterance(current.pron);
-speech.lang = "ar-SA";
-speech.rate = 0.7;
+// ===============================
+// حفظ البيانات
+// ===============================
 
-speechSynthesis.cancel();
-speechSynthesis.speak(speech);
+const input=document.getElementById("playerName");
+
+if(localStorage.getItem("playerName")){
+
+input.value=localStorage.getItem("playerName");
+
 }
 
-function learn(){
-points += 10;
-document.getElementById("points").innerHTML = points;
-alert("🎉 أحسنت! +10 نقاط ⭐");
+if(localStorage.getItem("avatar")){
+
+selectedAvatar=localStorage.getItem("avatar");
+
+avatars.forEach(a=>{
+
+if(a.innerHTML==selectedAvatar){
+
+a.classList.add("active");
+
+}else{
+
+a.classList.remove("active");
+
 }
+
+});
+
+}
+
+// ===============================
+// زر تعلم الحروف
+// ===============================
+
+document.querySelector(".learn").onclick=function(){
+
+playClick();
+
+let name=input.value.trim();
+
+if(name==""){
+
+alert("من فضلك اكتب اسمك أولاً 😊");
+
+return;
+
+}
+
+localStorage.setItem("playerName",name);
+
+localStorage.setItem("avatar",selectedAvatar);
+
+window.location.href="letters.html";
+
+}
+
+// ===============================
+// زر الألعاب
+// ===============================
+
+document.querySelector(".games").onclick = function () {
+
+    playClick();
+
+    let name = input.value.trim();
+
+    if(name==""){
+
+        alert("من فضلك اكتب اسمك أولاً 😊");
+
+        return;
+
+    }
+
+    localStorage.setItem("playerName",name);
+    localStorage.setItem("avatar",selectedAvatar);
+
+    window.location.href = "games.html";
+
+}
+
+// ===============================
+// زر الاختبارات
+// ===============================
+
+document.querySelector(".quiz").onclick = function () {
+
+    playClick();
+
+    let name = input.value.trim();
+
+    if(name==""){
+
+        alert("من فضلك اكتب اسمك أولاً 😊");
+
+        return;
+
+    }
+
+    localStorage.setItem("playerName",name);
+    localStorage.setItem("avatar",selectedAvatar);
+
+    window.location.href = "quiz.html";
+
+}
+
+// ===============================
+// زر الإعدادات
+// ===============================
+
+document.querySelector(".settings").onclick = function () {
+
+    playClick();
+
+    let name = input.value.trim();
+
+    if(name==""){
+
+        alert("من فضلك اكتب اسمك أولاً 😊");
+
+        return;
+
+    }
+
+    localStorage.setItem("playerName", name);
+    localStorage.setItem("avatar", selectedAvatar);
+
+    window.location.href = "settings.html";
+
+}
+
+// ===============================
+// حركة بسيطة للكارت
+// ===============================
+
+const card=document.querySelector(".card");
+
+document.addEventListener("mousemove",(e)=>{
+
+let x=(window.innerWidth/2-e.clientX)/35;
+
+let y=(window.innerHeight/2-e.clientY)/35;
+
+card.style.transform=`rotateY(${x}deg) rotateX(${-y}deg)`;
+
+});
+
+document.addEventListener("mouseleave",()=>{
+
+card.style.transform="rotateX(0deg) rotateY(0deg)";
+
+});
 
 </script>
 
-<footer>
-جميع الحقوق محفوظة © 2026  
-<br>
-  (شنودة مجدي)
-
-  Ϣ̣ⲉⲛⲟⲱⲇⲁ Ⲙ̣ⲁⲅⲇⲏ        
-</footer>
-
 </body>
+
 </html>
+<div class="footer">
+
+الإصدار 1.0<br>
+
+© Shenouda Magdy
+
+</div>
+
+</div>
+
+</div>
